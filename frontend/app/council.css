@@ -67,3 +67,49 @@
 .council-pending { border: 1px solid var(--ivo); padding: 1rem; margin: 1rem 0; background: #272822; }
 .council-shell footer { margin-top: 2rem; font-size: .8rem; letter-spacing: .04em; }
 @media (prefers-reduced-motion: reduce) { .council-shell *, .council-shell *::before, .council-shell *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* The station is a place the player visits twice, from the night call to the dawn receipt. */
+.chapter-cover { position: relative; isolation: isolate; overflow: hidden; background: #182322; }
+.chapter-cover > img { display: block; width: 100%; height: clamp(21rem, 54vw, 30rem); object-fit: cover; object-position: 55% 58%; }
+.chapter-cover::after { content: ''; position: absolute; inset: 28% 0 0; background: linear-gradient(transparent, #0a1416ee); z-index: 0; pointer-events: none; }
+.chapter-cover-title { position: absolute; bottom: 0; left: 0; z-index: 1; padding: clamp(1.1rem, 4vw, 2.4rem); color: #fff5d9; }
+.chapter-cover-title p { font: 700 .76rem/1.4 monospace; letter-spacing: .12em; text-transform: uppercase; }
+.chapter-cover-title h1 { color: #fff5d9; margin: .4rem 0 0; font-size: clamp(2.65rem, 7.2vw, 4.8rem); letter-spacing: -.045em; text-shadow: 0 1px 6px #172021; }
+.chapter-cover-title em { font-weight: normal; }
+.chapter-arrival { margin: 1.45rem 0; }
+.chapter-receive { margin-top: .9rem; }
+.chapter-transmission { display: flex; gap: 1rem; align-items: flex-start; padding: 1.3rem 0; border-block: 1px solid #46524c; }
+.chapter-transmission h2 { margin: .3rem 0 .8rem; }
+.chapter-portrait { flex: none; object-fit: cover; border-radius: 50%; border: 1px solid #778477; }
+.chapter-transmission .chapter-portrait { width: 3.5rem; height: 3.5rem; }
+.voice .chapter-portrait { width: 3rem; height: 3rem; }
+.chapter-fieldbook { margin-top: 1.25rem; }
+.chapter-fieldbook > summary { font: normal 1.35rem/1.4 Georgia, serif; }
+.chapter-witnesses { margin: 1rem 0; }
+.chapter-witness, .chapter-fragment, .chapter-aside { border-bottom: 1px solid var(--line); }
+.chapter-witness > summary { display: flex; gap: .75rem; align-items: center; }
+.chapter-witness > summary::after { content: '+'; margin-left: auto; font-size: 1.5rem; }
+.chapter-witness[open] > summary::after { content: '−'; }
+.chapter-witness > summary small { display: block; font-weight: normal; }
+.chapter-aside { margin: .4rem 0 .8rem 1rem; padding-left: .8rem; border-left: 2px solid #8c9f88; }
+.chapter-aside summary { font-weight: normal; }
+.chapter-margin, .chapter-homecoming { margin: 1.3rem 0; padding: 1rem 1.15rem; }
+.chapter-margin { border-left: 3px solid var(--ada); background: #172226; }
+.chapter-homecoming { background: #24291f; border-top: 2px solid #bbaa79; }
+.chapter-homecoming h3 { font: 500 1.65rem/1.25 Georgia, serif; }
+.chapter-pages { padding-left: 1.35rem; }
+.chapter-pages li { margin: 1rem 0; }
+.chapter-pages li::marker { color: var(--accent); }
+.council-shell h2:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+@media (max-width: 32rem) {
+  .chapter-transmission { gap: .75rem; }
+  .chapter-transmission .chapter-portrait { width: 2.6rem; height: 2.6rem; }
+}
+.chapter-transmission > div { min-width: 0; }
+.chapter-transmission audio { display: block; width: min(100%, 19rem); }
+@media (max-width: 40rem) {
+  /* Keep the cups at the left edge and the lit ward at the right on the same plate. */
+  .chapter-cover > img { height: auto; }
+  .chapter-cover::after { display: none; }
+  .chapter-cover-title { position: static; padding: .9rem 1rem 1.2rem; background: #192523; }
+}

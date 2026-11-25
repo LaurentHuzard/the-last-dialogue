@@ -54,3 +54,5 @@ L'URL Tailscale est sauvée dans localStorage. La clé est stockée dans le
 state React de la session courante et n'est pas sérialisée. Le moteur importe le registre existant depuis le stockage local lors de la première ouverture. Les actions confirmées et le carnet de voix sont conservés dans IndexedDB, dans le stockage privé de la WebView. Le verdict s’affiche après confirmation de l’écriture. Le [test sur Galaxy](../docs/mue-tailscale.md#essai-matériel-du-25-novembre-2026) couvre un arrêt forcé à cet instant. Ne pas exposer le routeur avec Tailscale Funnel ni partager
 la clé MUE publiquement. Un appareil compromis peut compromettre une clé
 saisie dans l'application ; prévoir sa rotation si nécessaire.
+
+La V0.3 embarque *Ce dont les arbres se souviennent*, ses quatre illustrations, son indicatif sonore et une notice de terrain de l’ONF. Le jeu reprend directement une séance déjà ouverte. Pour revoir le seuil en cours de partie, ouvrir le carnet d’exploration. [Chapitre et parcours](../docs/les-siecles-effaces.md)

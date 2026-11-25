@@ -1,10 +1,11 @@
 import { COUNCIL_KEY, loadCouncil, type Council } from './council.ts';
+import { JOURNAL_KEY } from './forgotten-earth.ts';
 import type { SessionStorage } from './offline-game.ts';
 
 const BOOKS = 'books';
 const CURRENT = 'current';
 const VOICES = 'tld-council-prose-v1';
-type Books = { council: string | null; voices: string | null };
+type Books = { council: string | null; voices: string | null; journal?: string | null };
 export class CouncilStorageError extends Error {}
 
 // The engine and the voice renderer share a synchronous view of confirmed books.
@@ -52,27 +53,30 @@ export async function durableCouncil<T>(
           const previous: Books | undefined = read.result;
           const council = previous ? previous.council : mirror.getItem(COUNCIL_KEY);
           const voices = restoreVoices && previous ? previous.voices : mirror.getItem(VOICES);
+          const journal = previous && 'journal' in previous ? previous.journal ?? null : mirror.getItem(JOURNAL_KEY);
           const stage: SessionStorage = {
             getItem(key) {
               if (changes.has(key)) return changes.get(key)!;
               if (key === COUNCIL_KEY) return council;
               if (key === VOICES) return voices;
+              if (key === JOURNAL_KEY) return journal;
               return mirror.getItem(key);
             },
             setItem: (key, value) => { changes.set(key, value); },
             removeItem: key => { changes.set(key, null); },
           };
           result = operation(stage);
-          next = { council: stage.getItem(COUNCIL_KEY), voices: stage.getItem(VOICES) };
+          next = { council: stage.getItem(COUNCIL_KEY), voices: stage.getItem(VOICES), journal: stage.getItem(JOURNAL_KEY) };
           for (const [key, value] of changes) {
             if (key.startsWith('tld-council-recovery-') || key.startsWith('tld-voices-recovery-')) books.put(value, key);
           }
-          if (previous?.council !== next.council || previous?.voices !== next.voices) books.put(next, CURRENT);
+          if (previous?.council !== next.council || previous?.voices !== next.voices || previous?.journal !== next.journal) books.put(next, CURRENT);
         } catch (err) { cause = err; tx.abort(); }
       };
       tx.onabort = () => reject(cause ?? new CouncilStorageError('Écriture interrompue. Réessaie après avoir vérifié l’espace disponible.'));
       tx.oncomplete = () => {
         changes.set(COUNCIL_KEY, next.council);
+        changes.set(JOURNAL_KEY, next.journal ?? null);
         if (restoreVoices) changes.set(VOICES, next.voices);
         try {
           for (const [key, value] of changes) {

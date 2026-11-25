@@ -8,6 +8,8 @@ import type { Mode, Proposal } from '../lib/offline-game';
 import { MUE_LIMITS, type LlamaConnection } from '../lib/tailscale-backend';
 import CouncilConnection from './council-connection';
 import { CouncilStorageError, confirmVoices, durableCouncil, storyStore } from '../lib/durable-council';
+import { Arrival, Fieldbook, Homecoming, Margin, PastPages, Portrait } from './forgotten-chapter';
+import { isRainProtocol, RAIN_PROTOCOL, rememberCouncil } from '../lib/forgotten-earth';
 import './council.css';
 
 const sourceTarget = process.env.NEXT_PUBLIC_ANDROID_BUILD === '1' ? '_self' : '_blank';
@@ -33,7 +35,7 @@ function ExchangeLines({session, scene}: {session: Council; scene: Exchange}) {
   return <ol className="council-lines">{lines.map((line, i) => {
     const other = lines[1-i].speaker;
     return <li key={line.speaker} className={'voice voice-' + line.speaker}>
-      <span className="voice-sign" aria-hidden="true">{signs[line.speaker]}</span>
+      <Portrait delegate={line.speaker} size={48}/>
       <div><p className="voice-by"><b>{names[line.speaker]}</b> à {names[other]}</p>
         <p className="voice-words">{line.text}</p>
         <small>{statusText[line.status] || 'Scénario'}{line.calls > 0 && ' · ' + line.calls + ' appel · ' + (line.status === 'interrupted' ? 'durée inconnue' : (line.durationMs / 1000).toFixed(1) + ' s')}</small>
@@ -44,23 +46,24 @@ function ExchangeLines({session, scene}: {session: Council; scene: Exchange}) {
 
 function PieceCard({piece, recorded = false}: {piece: NonNullable<Council['archive']>; recorded?: boolean}) {
   return <article className="evidence-slip">
-    <span className="council-kicker">{piece.kind === 'scenario' ? 'Pièce de scénario · fiction' : piece.kind === 'publication' ? 'Document déclaré par le joueur' : 'Observation déclarée par le joueur'}</span>
+    <span className="council-kicker">{isRainProtocol(piece) ? 'Source documentaire réelle · notice de lecture' : piece.kind === 'scenario' ? 'Pièce de scénario · fiction' : piece.kind === 'publication' ? 'Document déclaré par le joueur' : 'Observation déclarée par le joueur'}</span>
     <h3>{piece.title}</h3><p>{piece.description}</p>
     {piece.source_url && <p><a href={piece.source_url} target={sourceTarget} rel="noopener noreferrer">Ouvrir la source déclarée ↗</a></p>}
     <p className="piece-limit"><strong>Limite consignée</strong> {piece.limit}</p>
     {recorded && <p><b>Mandat confié à Ada</b> · {piece.review === 'defer' ? 'Demander une contre-lecture. Elle reste en attente.' : 'Consigner la réserve et statuer pendant cette séance.'}</p>}
-    <small>{piece.kind === 'scenario' ? 'Provenance : dossier fictif de la séance.' : 'Provenance déclarée. Aucune vérification externe effectuée.'}</small>
+    <small>{isRainProtocol(piece) ? 'Provenance : protocole public de l’ONF, résumé par la rédaction du jeu. Accès à l’original en ligne.' : piece.kind === 'scenario' ? 'Provenance : dossier fictif de la séance.' : 'Provenance déclarée. Aucune vérification externe effectuée.'}</small>
   </article>;
 }
 
 function Investigation({disabled, deposit}: {disabled: boolean; deposit: (piece: PieceInput) => void}) {
-  const [choice, setChoice] = useState<''|'edge'|'clinic'|'own'>('');
+  const [choice, setChoice] = useState<''|'edge'|'clinic'|'rain'|'own'>('');
   const [review, setReview] = useState<''|'record'|'defer'>('');
   const [kind, setKind] = useState<'observation'|'publication'>('observation');
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!review) return;
     if (choice === 'edge' || choice === 'clinic') return deposit({demo: choice, review});
+    if (choice === 'rain') return deposit({...RAIN_PROTOCOL, review});
     if (choice !== 'own') return;
     const data = new FormData(e.currentTarget);
     deposit({kind, review, title: String(data.get('title')), description: String(data.get('description')),
@@ -68,7 +71,11 @@ function Investigation({disabled, deposit}: {disabled: boolean; deposit: (piece:
   }
   return <form className="council-form" onSubmit={submit}><fieldset disabled={disabled}>
     <legend>Quelle pièce rapportes-tu ?</legend>
-    <p>Lis les deux pièces fictives disponibles hors ligne, ou apporte une source depuis chez toi. Une seule entrera au dossier.</p>
+    <p>Depuis 2026, examine la méthode des forestiers, lis les pièces du scénario ou apporte ton propre document. Une seule pièce rejoindra Ada en 2235.</p>
+    <div className="piece-choice">
+      <label><input required type="radio" name="piece" checked={choice === 'rain'} onChange={() => setChoice('rain')} /> <strong>{RAIN_PROTOCOL.title}</strong></label>
+      <details><summary>Lire la méthode de l’ONF · source réelle</summary><PieceCard piece={{...RAIN_PROTOCOL, review: 'record'}} /></details>
+    </div>
     {(['edge','clinic'] as const).map(id => <div className="piece-choice" key={id}>
       <label><input required type="radio" name="piece" checked={choice === id} onChange={() => setChoice(id)} /> <strong>{SCENARIO_PIECES[id].title}</strong></label>
       <details><summary>Lire la pièce de scénario</summary><PieceCard piece={SCENARIO_PIECES[id]} /></details>
@@ -137,6 +144,7 @@ export default function CouncilGame() {
   const [storageFailed, setStorageFailed] = useState(false);
   const [damaged, setDamaged] = useState(false);
   const [newGame, setNewGame] = useState(false);
+  const [received, setReceived] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [transmitting, setTransmitting] = useState(false);
@@ -183,6 +191,10 @@ export default function CouncilGame() {
     void perform(async signal => {
       const store = storyStore;
       const next = await durableCouncil(store, tx => {
+        if (!damaged) {
+          const previous = loadCouncil(tx);
+          if (previous) rememberCouncil(tx, previous);
+        }
         const opened = damaged ? recoverCouncil(tx, mode) : startCouncil(tx, mode);
         preserveDamagedVoices(tx);
         return opened;
@@ -195,7 +207,11 @@ export default function CouncilGame() {
   function act(action: Action) {
     if (!session) return;
     void perform(async signal => {
-      const next = await durableCouncil(storyStore, tx => applyCouncil(tx, session, action));
+      const next = await durableCouncil(storyStore, tx => {
+        const advanced = applyCouncil(tx, session, action);
+        if (action.type === 'vote') rememberCouncil(tx, advanced);
+        return advanced;
+      });
       setSession(next);
       if (action.type === 'deposit' && next.mode === 'llm') {
         setTransmitting(connection !== null);
@@ -216,7 +232,7 @@ export default function CouncilGame() {
   const pendingNotice = busy && <div className="council-pending"><p role="status">{transmitting ? 'Transmission aux délégués en cours…' : 'Enregistrement sur cet appareil…'}</p>
     {transmitting && <button type="button" className="secondary-action" onClick={() => controller.current?.abort()}>Annuler la transmission</button>}</div>;
   const damagedVoices = loaded && !damaged && voiceRecordDamaged(storyStore);
-  const needsConnection = loaded && (welcome || !damagedVoices) && (welcome ? mode : session?.mode) === 'llm' && (welcome || session?.phase !== 'finished');
+  const needsConnection = loaded && (welcome || !damagedVoices) && (welcome ? received && mode === 'llm' : session?.mode === 'llm') && (welcome || session?.phase !== 'finished');
   const chat = loaded && session && !welcome ? readCouncilChat(session, storyStore) : [];
   return <main className="council-shell">
     <header className="council-banner"><span>OctoMUE Game Studio</span><strong>The Last Dialogue</strong></header>
@@ -224,28 +240,27 @@ export default function CouncilGame() {
       {damagedVoices && <p role="status" className="notice">{welcome
         ? 'Le carnet de voix est illisible. Ouvrir une nouvelle séance conservera une copie de secours de ce carnet.'
         : 'Le carnet de voix est illisible. La séance continue en voix scénarisées. Le procès-verbal reste accessible. À la prochaine séance, une copie de secours sera conservée.'}</p>}
-      {storageFailed ? <button type="button" className="secondary-action" onClick={() => setReadAttempt(n => n + 1)}>Réessayer d’ouvrir le registre</button> : welcome ? <section className="council-welcome"><p className="council-kicker">Assemblée de 2235 · première séance</p>
-        <h1 ref={heading} tabIndex={-1}>Les Échos du Vivant</h1>
-        <p className="council-lead">Au pied des vieux arbres, le câble attend. À l’autre bout, le dispensaire compte les heures de courant.</p>
-        <p>En 2235, tu sièges avec Sélène, Ivo et Ada. Leur désaccord t’enverra enquêter en 2026. Rapporte une pièce, négocie le tracé et porte une voix au scrutin.</p>
+      {storageFailed ? <button type="button" className="secondary-action" onClick={() => setReadAttempt(n => n + 1)}>Réessayer d’ouvrir le registre</button> : welcome ? <section className="council-welcome">
+        <Arrival heading={heading} received={received} receive={() => setReceived(true)} />
         {damaged && <p className="notice">Le registre local demande une récupération. Tu peux conserver une copie de secours et ouvrir une nouvelle séance sur cet appareil.</p>}
         {newGame && <p className="notice">En ouvrant une autre séance, tu remplaceras le procès-verbal affiché. <button className="text-action" onClick={() => setNewGame(false)}>Revenir au verdict</button></p>}
-        <fieldset className="council-mode" disabled={locked}><legend>Voix du conseil</legend>
+        {received && <fieldset className="council-mode" disabled={locked}><legend>Voix du conseil</legend>
           <label><input type="radio" name="voice-mode" checked={mode === 'scripted'} onChange={() => { setConnection(null); setMode('scripted'); }} /> Scénarisées · entièrement hors ligne</label>
           <label><input type="radio" name="voice-mode" checked={mode === 'llm'} onChange={() => setMode('llm')} /> Incarnées par MUE · connexion au tailnet</label>
-        </fieldset>
+        </fieldset>}
       </section> : session && <section className="council-stage">
-        <p className="council-kicker">Les Échos du Vivant · {stages[session.phase]}</p>
+        <p className="council-kicker">Les siècles effacés · {stages[session.phase]}</p>
         <h1 ref={heading} tabIndex={-1}>{session.phase === 'investigation' ? 'Le câble et la lisière' : session.phase === 'motion' ? 'La pièce sur la table' : session.phase === 'vote' ? 'Quatre voix pour un tracé' : 'Le lendemain du vote'}</h1>
         {pendingNotice}
         {session.phase === 'investigation' && <>
           <h2>Première délibération</h2><ExchangeLines session={session} scene="opening" />
           <div className="council-pledge"><strong>Engagement enregistré</strong><p>{COMMITMENT}</p></div>
           <div className="council-charge"><span className="council-kicker">Ta mission · Deep Searcher</span><h2>{QUESTION}</h2></div>
+          <Fieldbook session={session} />
           <Investigation disabled={locked} deposit={piece => act({type:'deposit', piece})} />
         </>}
         {session.phase === 'motion' && session.archive && <>
-          <PieceCard piece={session.archive} recorded /><h2>Seconde délibération</h2><ExchangeLines session={session} scene="return" />
+          <PieceCard piece={session.archive} recorded /><Margin piece={session.archive}/><h2>Seconde délibération</h2><ExchangeLines session={session} scene="return" />
           <p className="council-pledge"><b>Engagement rappelé</b> · {COMMITMENT}</p>
         </>}
         {(session.phase === 'motion' || session.phase === 'vote') && <MotionForm key={session.phase} session={session} disabled={locked} act={act} />}
@@ -253,10 +268,12 @@ export default function CouncilGame() {
           <p className="council-kicker">Scrutin clos · {session.result.support} voix sur 4</p>
           <h2>{motions[session.result.proposal].name} · {session.result.passed ? 'accord adopté' : 'accord rejeté'}</h2>
           <p className="council-lead">{session.result.epilogue}</p>
+          <Homecoming session={session}/>
           <h3>Pourquoi ces quatre voix ?</h3><ul className="council-ballots">{session.result.ballots.map(b => <li key={b.speaker}>
             <strong>{names[b.speaker]} · {b.yes ? 'pour' : 'contre'}</strong><p>{b.reason}</p>
           </li>)}</ul>
         </div>}
+        {session.phase !== 'investigation' && <Fieldbook session={session}/>}
         <Minutes session={session} />
         <details className="council-fold"><summary>Qui siège à cette table ?</summary>{(['selene','ivo','ada'] as const).map(id => {
           const p = COUNCIL_PROFILES[id];
@@ -268,7 +285,7 @@ export default function CouncilGame() {
         <p>{connection ? 'Voix MUE connectées au modèle ' + connection.model + '.' : 'MUE déconnecté. Les voix scénarisées prennent le relais. Pour connecter MUE, saisis à nouveau ta clé si le routeur en exige une.'}</p>
         <CouncilConnection onChange={setConnection} disabled={busy} onBusyChange={setConnectionBusy}/>
       </div>}
-      {welcome && !storageFailed && <button type="button" className="primary-action" disabled={locked} onClick={enter}>{damaged ? 'Créer la copie de secours et ouvrir une séance' : 'Entrer dans l’Assemblée'}</button>}
+      {welcome && received && !storageFailed && <button type="button" className="primary-action" disabled={locked} onClick={enter}>{damaged ? 'Créer la copie de secours et ouvrir une séance' : 'Entrer dans l’Assemblée'}</button>}
       {!welcome && session && !damagedVoices && (chat.length > 0 || (connection && session.mode === 'llm' && session.phase !== 'finished')) &&
         <details className="council-fold"><summary>Questions libres aux délégués</summary>
           {chat.map((m,i) => <article key={i}><p><b>Toi à {names[m.speaker]}</b> · {m.question}</p>
@@ -279,7 +296,8 @@ export default function CouncilGame() {
             <button className="secondary-action">Poser la question à {names[delegate]}</button>
           </fieldset></form>}
         </details>}
-      {!welcome && session?.phase === 'finished' && <button type="button" className="secondary-action" onClick={() => { setConnection(null); setMode('scripted'); setNewGame(true); }}>Préparer une nouvelle séance</button>}
+      {!welcome && session?.phase === 'finished' && <button type="button" className="secondary-action" onClick={() => { setConnection(null); setMode('scripted'); setReceived(false); setNewGame(true); }}>Préparer une nouvelle séance</button>}
+      <PastPages/>
     </>}
     {error && <p className="notice" role="alert">{error}</p>}
     <footer>Registre local · Archives de 2026 / Assemblée fictive de 2235</footer>

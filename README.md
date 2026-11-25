@@ -1,6 +1,6 @@
-# The Last Dialogue · Les Échos du Vivant
+# The Last Dialogue · Les siècles effacés
 
-En 2235, le courant manque au dispensaire. Pour l’y amener, un corridor doit traverser une forêt ancienne. Sélène et Ivo s’interpellent. Ada te confie le dossier. À toi de rapporter une pièce de 2026 ou d’ouvrir le carnet fictif disponible sur l’appareil, puis de défendre un tracé devant quatre votants.
+**V0.3 · Echoes of a Forgotten Earth**. Deux bols d’émail pendent à la porte de la Maison des crues. Ada reconnaît sur une fiche de 2026 le dessin que les habitants de 2235 prennent pour un souvenir du dispensaire. À toi d’examiner les deux récits, de rapporter une pièce et de revenir au seuil après le scrutin. [Bible narrative et premier chapitre](docs/les-siecles-effaces.md)
 
 ## Jouer
 
@@ -32,7 +32,7 @@ Le prototype à [l’accueil web](http://localhost:3000/) utilise `NEXT_PUBLIC_A
 
 ## Démo et validation
 
-Pour le chemin de démo, choisir les voix scénarisées et le carnet de lisière. Verser la pièce avec réserve, négocier le corridor alternatif et le soutenir. Les quatre bulletins et le coût pour les ateliers sont relisibles après fermeture. Les autres chemins, les origines et les prochaines missions figurent dans le [contrat de séance](docs/vision-v1.md).
+Pour le chemin de démo, recevoir la transmission d’Ada, choisir les voix scénarisées et lire le carnet de lisière. Explorer la Maison des crues pour parler aux délégués. Verser la pièce avec réserve, négocier le corridor alternatif et le soutenir. Les quatre bulletins et le coût pour les ateliers sont relisibles après fermeture. Les autres chemins, les origines et les prochaines missions figurent dans le [contrat de séance](docs/vision-v1.md).
 
 ~~~sh
 cd backend
