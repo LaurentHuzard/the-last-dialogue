@@ -67,17 +67,17 @@ function current(session: Council, store: SessionStorage): boolean {
 
 function scripted(session: Council, scene: Scene): string[] {
   if (scene === 'opening') return [
-    'Ivo, ta ligne droite traverse la lisière. Sur ta carte elle tient dans un trait de crayon ; pour les bêtes qui passent du vieux bois au ruisseau, c’est toute une frontière. Qui a regardé avant de tracer ?',
+    'Ovi, ta ligne droite traverse la lisière. Sur ta carte elle tient dans un trait de crayon ; pour les bêtes qui passent du vieux bois au ruisseau, c’est toute une frontière. Qui a regardé avant de tracer ?',
     'J’ai regardé le tableau de garde. Quand la batterie lâche, on choisit entre la pompe et la salle de soins. Je peux décaler les ateliers si le dispensaire tient. Rapporte-nous une pièce sur ce passage ou sur ces nuits de garde, avec ce qu’elle laisse dans l’ombre.',
   ];
   const a = session.archive;
   if (!a) return [];
   if (a.review === 'defer') return [
-    '« ' + a.title + ' ». Ta réserve dit : « ' + a.limit + ' ». Tu demandes une contre-lecture avant de trancher ; je m’opposerai à une décision immédiate. Ivo, comment tiens-tu jusque-là ?',
+    '« ' + a.title + ' ». Ta réserve dit : « ' + a.limit + ' ». Tu demandes une contre-lecture avant de trancher ; je m’opposerai à une décision immédiate. Ovi, comment tiens-tu jusque-là ?',
     'Avec le groupe de secours, Ada, et des nuits plus courtes à l’atelier. Je maintiens mon engagement d’étudier le détour, mais on ne sait toujours pas combien de gardes le groupe tiendra. Quelle motion porteras-tu devant nous ?',
   ];
   return [
-    'J’inscris « ' + a.title + ' ». Dans la marge : « ' + a.limit + ' ». Ivo, ta promesse de regarder un détour tient-elle avec ce blanc au dossier ?',
+    'J’inscris « ' + a.title + ' ». Dans la marge : « ' + a.limit + ' ». Ovi, ta promesse de regarder un détour tient-elle avec ce blanc au dossier ?',
     'Ada, oui. J’ai promis un examen du détour et je peux demander aux ateliers de céder leurs créneaux. Mais qui fournit le courant pendant les travaux ? Délégué, inscris une motion dont tu peux défendre le prix.',
   ];
 }

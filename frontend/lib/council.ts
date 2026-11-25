@@ -5,7 +5,8 @@ import {
 } from './offline-game.ts';
 
 export const QUESTION = 'Quelle dépendance de la lisière ou du dispensaire le tracé laisse-t-il dans l’ombre ? Rapporte une pièce et précise ce qu’elle ne permet pas de conclure.';
-export const COMMITMENT = 'Ivo accepte d’examiner un détour si le dispensaire reste alimenté, quitte à réduire les heures des ateliers.';
+export const COMMITMENT = 'Ovi accepte d’examiner un détour si le dispensaire reste alimenté, quitte à réduire les heures des ateliers.';
+const LEGACY_COMMITMENT = 'Ivo accepte d’examiner un détour si le dispensaire reste alimenté, quitte à réduire les heures des ateliers.';
 export const COUNCIL_KEY = 'tld-council-v2';
 const LEGACY_KEY = 'tld-offline-session-v1';
 const UUID = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
@@ -183,6 +184,12 @@ function parseSaved(raw: string): { saved: Saved; council: Council } {
     };
     const council = opening(saved);
     for (const action of obj.actions) saved.actions.push(apply(council, action));
+    // Older V2 receipts stored this exact public name in the authored opening event.
+    if (Array.isArray(obj.events)) {
+      for (const event of obj.events) {
+        if (record(event) && event.id === 'commitment' && event.text === LEGACY_COMMITMENT) event.text = COMMITMENT;
+      }
+    }
     if (JSON.stringify(obj.events) !== JSON.stringify(council.events)) invalid();
     saved.events = council.events;
     if (JSON.stringify(obj.receipt) !== JSON.stringify(council.result)) invalid();

@@ -2,7 +2,7 @@
 
 L'application Android contient le moteur de jeu
 déterministe et les règles de négociation. Les délégués LLM (Sélène, Ada et
-Ivo) appellent directement l'API OpenAI-compatible de llama.cpp sur MUE.
+Ovi) appellent directement l'API OpenAI-compatible de llama.cpp sur MUE.
 **Aucun FastAPI, compte cloud, ni second serveur n'est requis pour jouer.**
 
     Android (règles, archives, UI)
@@ -106,7 +106,7 @@ Consigner le modèle, l'étape, le statut, le nombre d'appels et les durées. Di
 
 ## Contrat de narration
 
-L’entrée dans la salle déclenche Sélène puis Ivo. La réception d’une pièce déclenche Ada puis Ivo. Chaque événement fournit immédiatement ses deux répliques écrites. En mode connecté, MUE reçoit une sélection des événements, l’extrait de la pièce, sa réserve, l’engagement consigné et la réplique précédente pour la seconde voix. Il renvoie un objet JSON avec un unique champ de prose `line`. Le moteur n’accepte aucune intention de mutation dans ce protocole.
+L’entrée dans la salle déclenche Sélène puis Ovi. La réception d’une pièce déclenche Ada puis Ovi. Chaque événement fournit immédiatement ses deux répliques écrites. En mode connecté, MUE reçoit une sélection des événements, l’extrait de la pièce, sa réserve, l’engagement consigné et la réplique précédente pour la seconde voix. Il renvoie un objet JSON avec un unique champ de prose `line`. Le moteur n’accepte aucune intention de mutation dans ce protocole.
 
 Les limites de transport figurent dans [le connecteur](../frontend/lib/tailscale-backend.ts). Une génération peut occuper le client à la fois, y compris le test manuel ou une question libre. Le connecteur annule le transport lorsque son délai expire. Une annulation côté client ne mesure pas le moment où llama.cpp libère ses ressources.
 

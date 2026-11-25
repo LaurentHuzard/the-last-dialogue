@@ -143,3 +143,31 @@ test('the requested treatment of the very same piece can reverse the vote on con
     assert.notEqual(recorded.epilogue, deferred.epilogue);
   }
 });
+
+test('a pre-Ovi register resumes without rewriting evidence or accepting altered commitments', () => {
+  const store = storage();
+  const opened = startCouncil(store, 'scripted');
+  const returned = applyCouncil(store, opened, { type: 'deposit', piece: {
+    ...archive, title: 'Entretien avec Ivo', limit: 'Un seul témoignage recueilli.',
+  } });
+  const oldText = 'Ivo accepte d’examiner un détour si le dispensaire reste alimenté, quitte à réduire les heures des ateliers.';
+  function previousEdition() {
+    const saved = JSON.parse(store.getItem(COUNCIL_KEY));
+    saved.events.find(e => e.id === 'commitment').text = oldText;
+    store.setItem(COUNCIL_KEY, JSON.stringify(saved));
+    return saved;
+  }
+  previousEdition();
+  assert.deepEqual(loadCouncil(store), returned);
+  assert.equal(returned.archive.title, 'Entretien avec Ivo');
+  assert.match(returned.events.find(e => e.id === 'commitment').text, /^Ovi /);
+  const ballot = applyCouncil(store, loadCouncil(store), { type: 'motion', proposal: 'compromise' });
+  const closed = applyCouncil(store, ballot, { type: 'vote', proposal: 'compromise' });
+  const old = previousEdition();
+  assert.deepEqual(loadCouncil(store), closed);
+  old.events[1].text = oldText + ' Quatre voix garanties.';
+  const damaged = JSON.stringify(old);
+  store.setItem(COUNCIL_KEY, damaged);
+  assert.throws(() => loadCouncil(store), /illisible/);
+  assert.equal(store.getItem(COUNCIL_KEY), damaged);
+});

@@ -5,8 +5,16 @@ import type { DelegateId } from '../lib/agent-game';
 import { archiveReading, confidence, dawns, histories, readPages } from '../lib/forgotten-earth';
 import { storyStore } from '../lib/durable-council';
 
-export function Portrait({ delegate, size = 64 }: { delegate: DelegateId; size?: number }) {
-  return <Image unoptimized src={'/siecles/' + delegate + '.webp'} alt="" width={size} height={size} className="chapter-portrait" />;
+const portraitPlates = {
+  selene: { file: 'selene', description: 'Sélène, les cheveux gris et bouclés, observe une feuille à côté de sa loupe.' },
+  ivo: { file: 'ovi', description: 'Ovi sourit en enveloppant un fusible dans un torchon à carreaux rouges, de sa main de porcelaine articulée de cuivre.' },
+  ada: { file: 'ada', description: 'Ada, au visage de porcelaine fissurée, porte une main à son écouteur. Deux bobines tournent derrière son épaule.' },
+};
+
+export function Portrait({ delegate, size = 64, full = false }: { delegate: DelegateId; size?: number; full?: boolean }) {
+  const plate = portraitPlates[delegate];
+  return <Image unoptimized src={'/siecles/' + plate.file + '.webp'} alt={full ? plate.description : ''}
+    width={full ? 900 : size} height={full ? 900 : size} className={full ? 'chapter-plate' : 'chapter-portrait'} />;
 }
 
 export function Arrival({ heading, received, receive }: { heading: Ref<HTMLHeadingElement>; received: boolean; receive: () => void }) {
@@ -14,7 +22,7 @@ export function Arrival({ heading, received, receive }: { heading: Ref<HTMLHeadi
   useEffect(() => { if (received) transmission.current?.focus(); }, [received]);
   return <>
     <div className="chapter-cover">
-      <Image unoptimized priority src="/siecles/maison-des-crues.webp" width={1500} height={1000}
+      <Image unoptimized priority src="/siecles/maison-des-crues.webp" width={1536} height={1024}
         alt="Un aulne enserre la station de béton au bord de l’eau. Sous le relais, une fenêtre éclairée. Deux bols pendent au premier plan." />
       <div className="chapter-cover-title"><p>Les siècles effacés · Chapitre I</p><h1 ref={heading} tabIndex={-1}>Ce dont les arbres<br/><em>se souviennent</em></h1></div>
     </div>
@@ -47,7 +55,7 @@ function Witnesses({ session }: { session: Council }) {
       const person = histories[id];
       return <details key={id} className="chapter-witness">
         <summary><Portrait delegate={id} size={50}/><span><b>{person.name}</b><small>{person.trade}</small></span></summary>
-        <p>{person.life}</p>
+        <div className="witness-spread"><Portrait delegate={id} full/><p>{person.life}</p></div>
         <details className="chapter-aside"><summary>{person.ask}</summary>
           <p><b>{person.name}</b> · « {confidence(id, session)} »</p></details>
       </details>;
@@ -79,7 +87,7 @@ export function Fieldbook({ session }: { session: Council }) {
   return <details className="council-fold chapter-fieldbook"><summary>Explorer la Maison des crues</summary>
     <p className="council-kicker">Fragments du territoire · fiction</p>
     <details className="chapter-fragment"><summary>Retrouver l’arrivée et la transmission d’Ada</summary>
-      <Image unoptimized loading="lazy" src="/siecles/maison-des-crues.webp" width={1500} height={1000} alt="Les deux bols de la Maison des crues, à la lisière du bois."/>
+      <Image unoptimized loading="lazy" src="/siecles/maison-des-crues.webp" width={1536} height={1024} alt="Les deux bols de la Maison des crues, à la lisière du bois."/>
       <Transmission/>
     </details>
     <details className="chapter-fragment"><summary>2068 · Lire les marques sur le seuil</summary>

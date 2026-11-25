@@ -19,7 +19,7 @@ const motions: Record<Proposal, {name: string; stake: string}> = {
   construction: {name: 'Construction', stake: 'Maintenir le tracé et réparer les abords. Le dispensaire gagne une ligne stable, la forêt perd un passage.'},
 };
 const signs = {selene: '✳', ivo: '◈', ada: '⌘'};
-const names = {selene: 'Sélène', ivo: 'Ivo', ada: 'Ada', player: 'Toi'};
+const names = {selene: 'Sélène', ivo: 'Ovi', ada: 'Ada', player: 'Toi'};
 const stages = {investigation: 'Enquête en 2026', motion: 'Retour au conseil', vote: 'Scrutin', finished: 'Après le vote'};
 const statusText: Record<string,string> = {
   scripted: 'Scénario', generated: 'Interprétation MUE', offline: 'Scénario · hors connexion',

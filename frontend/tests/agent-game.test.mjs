@@ -71,7 +71,7 @@ test('archive comments and proposal reactions do not alter deterministic votes',
   assert.equal(afterArchive.messages.at(-1).speaker, 'ada');
   assert.equal(afterArchive.archives[0].provenance, 'player-submitted; unverified');
   const afterProposal = await androidGameRequest('/api/sessions/' + initial.id + '/proposals',
-    { proposal: 'compromise' }, store, CONNECTION, responder('Ivo demande un corridor de moindre impact.'));
+    { proposal: 'compromise' }, store, CONNECTION, responder('Ovi demande un corridor de moindre impact.'));
   assert.equal(afterProposal.positions.ivo, -1);
   assert.equal(afterProposal.agreements[0], 'compromise');
   assert.equal(afterProposal.messages.at(-1).speaker, 'ivo');
@@ -88,7 +88,7 @@ test('free-form delegate chat persists without changing official state', async (
   const positions = JSON.stringify(started.positions);
   const result = await talkToDelegate(started, 'ivo',
     'Comment fournir de l’énergie tout en protégeant le vivant ?', store, CONNECTION,
-    responder('Ivo : cherchons un tracé alternatif.'));
+    responder('Ovi : cherchons un tracé alternatif.'));
   assert.equal(JSON.stringify(result.positions), positions);
   assert.equal(result.messages.at(-1).speaker, 'ivo');
   assert.equal(result.messages.at(-2).speaker, 'player');

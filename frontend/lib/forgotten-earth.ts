@@ -20,8 +20,8 @@ export const histories = {
     ask: 'Pourquoi garder une loupe cassée ?',
     before: 'Le verre est chez une petite qui lit mal. Moi, je regarde par le cercle. Ça m’oblige à choisir ce que je laisse dehors.',
     after: 'Tu as écrit ce qui manque à ta pièce. Au clos, j’avais laissé la case vide. Le greffe a imprimé « néant ». Je te confierais le prochain relevé.' },
-  ivo: { name: 'Ivo', trade: 'Électricien des gardes', object: 'Un isolateur de porcelaine',
-    life: 'Il a appris le réseau en portant la soupe à sa mère, bobineuse de nuit. Au dispensaire, on le reconnaît au tintement des fusibles dans sa poche.',
+  ivo: { name: 'Ovi', trade: 'Permanence du réseau', object: 'Un torchon à carreaux rouges',
+    life: 'Ovi a appris le réseau en portant la soupe à sa mère, bobineuse de nuit. En fin de garde, les doigts de porcelaine et de cuivre enveloppent chaque fusible dans un torchon. On peut enfin parler bas.',
     ask: 'Tu as déjà coupé le courant ici ?',
     before: 'Oui. Une fois, j’ai tiré la poignée des fours pour que la pompe reparte. Ma mère a perdu une fournée entière. On en a mangé les morceaux pendant huit jours.',
     after: 'Maintenant que tu as entendu le prix des heures, je peux te le dire. J’avais tourné la poignée avant que les ateliers répondent. Cette fois, je veux qu’on leur parle.' },
@@ -41,17 +41,17 @@ export function confidence(id: keyof typeof histories, session: Council) {
 }
 
 export function archiveReading(piece: Piece) {
-  if (isRainProtocol(piece)) return 'Sélène décroche un bol. Sous l’anse, un C. Elle en trouve un autre, marqué D. « Couvert, découvert ? On pourrait refaire le geste demain. » Ivo retourne le bol. Une cuillère en a usé le fond. Les deux usages ont pu se succéder.';
-  if (piece.kind === 'scenario' && piece.title === 'Le carnet de lisière') return 'Sélène suit du doigt les traces jusqu’au ruisseau. Un des deux bols pend justement sur cette sente. Ivo le remonte d’un cran pour laisser passer les bêtes. Personne ici n’avait pensé que la hauteur du crochet pouvait avoir une histoire.';
-  if (piece.kind === 'scenario') return 'Ivo relit la garde à voix basse. Au mot « panne », une aide-soignante montre l’éclat bleu au fond du bol. « Ma grand-mère tapait là pour nous appeler. » Sélène demande à quelle date. L’aide-soignante garde le bol en main.';
+  if (isRainProtocol(piece)) return 'Sélène décroche un bol. Sous l’anse, un C. Elle en trouve un autre, marqué D. « Couvert, découvert ? On pourrait refaire le geste demain. » Ovi retourne le bol. Une cuillère en a usé le fond. Les deux usages ont pu se succéder.';
+  if (piece.kind === 'scenario' && piece.title === 'Le carnet de lisière') return 'Sélène suit du doigt les traces jusqu’au ruisseau. Un des deux bols pend justement sur cette sente. Ovi le remonte d’un cran pour laisser passer les bêtes. Personne ici n’avait pensé que la hauteur du crochet pouvait avoir une histoire.';
+  if (piece.kind === 'scenario') return 'Ovi relit la garde à voix basse. Au mot « panne », une aide-soignante montre l’éclat bleu au fond du bol. « Ma grand-mère tapait là pour nous appeler. » Sélène demande à quelle date. L’aide-soignante garde le bol en main.';
   if (piece.kind === 'observation') return 'Ada te demande de montrer où tu te tenais quand tu as observé cela. Sur son plan de 2235, elle dessine aussi la place de la personne qui aurait pu voir les bols. Pour la première fois, la légende comporte un témoin et un blanc.';
   return 'Ada dispose deux fiches côte à côte, celle de ton document et celle des bols. « De la première je peux nommer la provenance déclarée. De la seconde, je connais seulement la main qui a recopié la légende. » Elle ménage un espace entre les fiches.';
 }
 
 export const dawns: Record<Proposal | 'rejected', string> = {
-  compromise: 'Au seuil, un bol tinte à l’heure où la forge ouvrait. Ivo a le temps de le décrocher. La salle de soins est éclairée. Deux ouvrières aux mains propres prennent leur café sur la marche. « Et demain soir ? » demande la plus jeune. Ivo s’assied avec elles.',
+  compromise: 'Au seuil, un bol tinte à l’heure où la forge ouvrait. Ovi a le temps de le décrocher. La salle de soins est éclairée. Deux ouvrières aux mains propres prennent leur café sur la marche. « Et demain soir ? » demande la plus jeune. Ovi s’assied avec elles.',
   construction: 'Une lumière fixe tombe de la salle de soins. Sélène remplit un bol au robinet et descend jusqu’au ruban de terre nue. Du vieux passage, elle aperçoit l’autre rive. Il lui faudra trouver où poser le pied pour y revenir.',
-  sanctuary: 'Quelqu’un a passé le ruban rouge dans l’anse d’un bol et noué le tout au clou de la porte. Au pied de l’aulne, le sol est souple. Dans la cour, Ivo et la garde du matin portent un bidon à deux.',
+  sanctuary: 'Quelqu’un a passé le ruban rouge dans l’anse d’un bol et noué le tout au clou de la porte. Au pied de l’aulne, le sol est souple. Dans la cour, Ovi et la garde du matin portent un bidon à deux.',
   rejected: 'Les deux bols sont à leur crochet. Sous le trait rouge, une enfant a écrit à la craie « jusqu’à quand ? ». À chaque démarrage du groupe, les anses se touchent. Ada laisse tourner l’enregistrement dix secondes de plus.',
 };
 

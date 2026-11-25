@@ -1,5 +1,9 @@
 .council-shell {
-  --paper: #eee7ce;
+  --paper: #f1e4c8;
+  --accent: #c6d1a5;
+  --cyan: #afcfce;
+  --panel: #1f2b2d;
+  --line: #47564f;
   --paper-ink: #29291c;
   --selene: #c5e6a4;
   --ivo: #ffc487;
@@ -113,3 +117,7 @@
   .chapter-cover::after { display: none; }
   .chapter-cover-title { position: static; padding: .9rem 1rem 1.2rem; background: #192523; }
 }
+
+.witness-spread { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.witness-spread p { flex: 1 1 13rem; }
+.chapter-plate { display: block; width: min(100%, 19rem); height: auto; border: 1px solid var(--line); }

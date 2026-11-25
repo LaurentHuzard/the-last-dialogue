@@ -12,13 +12,13 @@ Le dispensaire perd du courant pendant les gardes. Le trait rouge qui doit l’a
 
 | Moment | Action et mémoire |
 | --- | --- |
-| Ouverture | Sélène interpelle Ivo sur le passage de la lisière. Ivo accepte d’examiner un détour si le dispensaire conserve son alimentation, quitte à décaler le travail des ateliers. Le registre conserve son engagement. |
+| Ouverture | Sélène interpelle Ovi sur le passage de la lisière. Ovi accepte d’examiner un détour si le dispensaire conserve son alimentation, quitte à décaler le travail des ateliers. Le registre conserve son engagement. |
 | Enquête Deep Searcher | Lire les deux pièces fictives disponibles sur l’appareil ou décrire un document ou une observation de 2026. Choisir une pièce, nommer sa limite et décider si une contre-lecture doit précéder la décision. |
-| Retour | Ada relit la pièce et sa limite. Ivo répond à propos de son engagement. Inscrire une seule motion parmi le sanctuaire, le corridor alternatif et la construction. |
+| Retour | Ada relit la pièce et sa limite. Ovi répond à propos de son engagement. Inscrire une seule motion parmi le sanctuaire, le corridor alternatif et la construction. |
 | Scrutin | Soutenir la motion ou proposer un autre tracé au vote. Le choix porte la voix du joueur. Trois voix sur quatre emportent la décision. |
 | Lendemain | Relire le résultat, chaque voix, la pièce et la conséquence dans le procès-verbal local. |
 
-L’engagement narratif d’Ivo est conditionnel. L’inscription de la motion précise quelle option a été négociée. La pièce ouvre à Ada une voix procédurale. Elle soutient un dossier dont la réserve est consignée, ou vote contre si le joueur demande une contre-lecture préalable. Aucun lien n’est inspecté automatiquement. Les répliques générées, comme les questions libres, restent des interprétations. Le moteur accepte uniquement dépôt, motion et vote dans cet ordre.
+L’engagement narratif d’Ovi est conditionnel. L’inscription de la motion précise quelle option a été négociée. La pièce ouvre à Ada une voix procédurale. Elle soutient un dossier dont la réserve est consignée, ou vote contre si le joueur demande une contre-lecture préalable. Aucun lien n’est inspecté automatiquement. Les répliques générées, comme les questions libres, restent des interprétations. Le moteur accepte uniquement dépôt, motion et vote dans cet ordre.
 
 ## Démonstration et parcours comparés
 
@@ -26,9 +26,9 @@ Pour une démo courte, entrer en voix scénarisées, lire le carnet de lisière,
 
 | Pièce et traitement | Motion → vote | Voix et conséquence |
 | --- | --- | --- |
-| Carnet de lisière, réserve consignée | Corridor alternatif → corridor alternatif | 4/4. Sélène garde la lisière, Ivo sécurise le dispensaire, Ada reconnaît la réserve. Les ateliers perdent plusieurs nuits de travail. |
-| Même carnet, même traitement | Corridor alternatif → construction | 2/4. Toi et Ada soutenez le scrutin. Sélène refuse la coupure, Ivo n’a pas négocié cette construction. Les groupes de secours tournent encore et la lisière reste sans protection durable. |
-| Registre de garde, réserve consignée | Construction → construction | 3/4. Ivo et Ada suivent le joueur. Le dispensaire gagne du courant au prix d’une lisière fragmentée. |
+| Carnet de lisière, réserve consignée | Corridor alternatif → corridor alternatif | 4/4. Sélène garde la lisière, Ovi sécurise le dispensaire, Ada reconnaît la réserve. Les ateliers perdent plusieurs nuits de travail. |
+| Même carnet, même traitement | Corridor alternatif → construction | 2/4. Toi et Ada soutenez le scrutin. Sélène refuse la coupure, Ovi n’a pas négocié cette construction. Les groupes de secours tournent encore et la lisière reste sans protection durable. |
+| Registre de garde, réserve consignée | Construction → construction | 3/4. Ovi et Ada suivent le joueur. Le dispensaire gagne du courant au prix d’une lisière fragmentée. |
 | Même registre, contre-lecture demandée | Construction → construction | 2/4. Ada attend la contre-lecture demandée. Son bulletin fait basculer le résultat. |
 
 ## Playtest et suite

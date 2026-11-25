@@ -13,7 +13,7 @@ const PROPOSALS: { id: Proposal; title: string; description: string }[] = [
 ];
 const DELEGATES = [
   { id: 'selene', name: 'Sélène', role: 'Symbioses', symbol: '✳' },
-  { id: 'ivo', name: 'Ivo', role: 'Énergie', symbol: '◈' },
+  { id: 'ivo', name: 'Ovi', role: 'Énergie', symbol: '◈' },
   { id: 'ada', name: 'Ada', role: 'Archives', symbol: '⌘' },
 ];
 
@@ -79,7 +79,7 @@ export default function WebGame() {
               <span className="mode-mark">◌</span><strong>Sans LLM</strong><small>Partie scénarisée, sans clé API et sans génération de contenu.</small>
             </button>
             <button type="button" className={`mode-card ${mode === 'llm' ? 'selected' : ''}`} onClick={() => setMode('llm')} aria-pressed={mode === 'llm'}>
-              <span className="mode-mark">✳</span><strong>Agents LLM</strong><small>Sélène propose une mission. Ada et Ivo réagissent via le backend web.</small>
+              <span className="mode-mark">✳</span><strong>Agents LLM</strong><small>Sélène propose une mission. Ada et Ovi réagissent via le backend web.</small>
             </button>
           </div>
           <button className="primary-action" disabled={pending} onClick={startGame}>{pending ? 'Ouverture de la séance…' : 'Entrer dans l’Assemblée →'}</button>
