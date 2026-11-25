@@ -1,4 +1,4 @@
-# Android · Les Échos du Vivant
+# Android · Les siècles effacés
 
 L'application est une WebView Android emballant le frontend Next.js exporté
 en fichiers statiques. Les règles et les archives résident localement dans
@@ -15,6 +15,10 @@ installe `app-debug.apk`. Les clés de signature debug peuvent changer
 entre les builds : si Android refuse une mise à jour pour problème de
 signature, il faudra désinstaller l'ancien build, ce qui efface les
 parties sauvegardées localement. La migration V1 nécessite que les données WebView soient toujours présentes. Garde l’ancienne installation si tu veux conserver une partie et que les signatures diffèrent.
+
+## Accueil de la Maison des crues
+
+La version 0.3.1 (code Android 10) ouvre la maison illustrée. « Entrer à l’Assemblée » donne la parole à Ada. Lorsqu’une séance existe sur cet appareil, « Reprendre ma partie » ramène à sa phase courante. Après le scrutin, « Relire le verdict » ouvre les voix et leur conséquence. Le lien « Accueil » est accessible au clavier. L’ancienne promesse enregistrée sous le nom d’Ivo se relit au nom d’Ovi. Les archives personnelles conservent leur texte.
 
 ## Jeu avec ou sans MUE
 

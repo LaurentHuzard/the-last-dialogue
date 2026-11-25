@@ -6,4 +6,6 @@ export const metadata: Metadata = {
   description: 'À la Maison des crues, une archive de 2026 rouvre un désaccord vieux de deux siècles. Premier chapitre des Siècles effacés.',
 };
 
-export default CouncilGame;
+export default function Assembly() {
+  return <CouncilGame directEntry />;
+}

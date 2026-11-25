@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from 'react';
 import { applyCouncil, COMMITMENT, loadCouncil, QUESTION, recoverCouncil, SCENARIO_PIECES, startCouncil, type Council, type PieceInput } from '../lib/council';
 import { askCouncilDelegate, COUNCIL_PROFILES, preserveDamagedVoices, voiceRecordDamaged, councilLines, readCouncilChat, runCouncilDialogue } from '../lib/council-dialogue';
 import type { DelegateId } from '../lib/agent-game';
 import type { Mode, Proposal } from '../lib/offline-game';
 import { MUE_LIMITS, type LlamaConnection } from '../lib/tailscale-backend';
+import GameHome from './game-home';
 import CouncilConnection from './council-connection';
 import { CouncilStorageError, confirmVoices, durableCouncil, storyStore } from '../lib/durable-council';
 import { Arrival, Fieldbook, Homecoming, Margin, PastPages, Portrait } from './forgotten-chapter';
@@ -137,14 +138,21 @@ function LegacyRegister({legacy}: {legacy: NonNullable<Council['legacy']>}) {
   </details>;
 }
 
-export default function CouncilGame() {
+function watchLocation(notify: () => void) {
+  window.addEventListener('hashchange', notify);
+  return () => window.removeEventListener('hashchange', notify);
+}
+
+export default function CouncilGame({ directEntry = false }: { directEntry?: boolean }) {
+  const locationHash = useSyncExternalStore(watchLocation, () => window.location.hash, () => '');
+  const atHome = locationHash === '#accueil' || (!directEntry && locationHash !== '#chapitre');
+  const homeHeading = useRef<HTMLHeadingElement>(null);
   const [session, setSession] = useState<Council|null>(null);
   const [loaded, setLoaded] = useState(false);
   const [readAttempt, setReadAttempt] = useState(0);
   const [storageFailed, setStorageFailed] = useState(false);
   const [damaged, setDamaged] = useState(false);
   const [newGame, setNewGame] = useState(false);
-  const [received, setReceived] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [transmitting, setTransmitting] = useState(false);
@@ -175,8 +183,10 @@ export default function CouncilGame() {
   useEffect(() => {
     if (!loaded) return;
     if (firstView.current) { firstView.current = false; return; }
-    heading.current?.focus();
-  }, [loaded, session?.id, session?.phase, newGame]);
+    const target = atHome ? homeHeading.current : heading.current;
+    target?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }, [loaded, session?.id, session?.phase, newGame, atHome]);
 
   async function perform(fn: (signal: AbortSignal) => Promise<void>) {
     if (controller.current || connectionBusy) return;
@@ -231,23 +241,31 @@ export default function CouncilGame() {
 
   const pendingNotice = busy && <div className="council-pending"><p role="status">{transmitting ? 'Transmission aux délégués en cours…' : 'Enregistrement sur cet appareil…'}</p>
     {transmitting && <button type="button" className="secondary-action" onClick={() => controller.current?.abort()}>Annuler la transmission</button>}</div>;
-  const damagedVoices = loaded && !damaged && voiceRecordDamaged(storyStore);
-  const needsConnection = loaded && (welcome || !damagedVoices) && (welcome ? received && mode === 'llm' : session?.mode === 'llm') && (welcome || session?.phase !== 'finished');
+  const damagedVoices = loaded && !storageFailed && !damaged && voiceRecordDamaged(storyStore);
+  const needsConnection = loaded && (welcome || !damagedVoices) && (welcome ? mode === 'llm' : session?.mode === 'llm') && (welcome || session?.phase !== 'finished');
   const chat = loaded && session && !welcome ? readCouncilChat(session, storyStore) : [];
-  return <main className="council-shell">
-    <header className="council-banner"><span>OctoMUE Game Studio</span><strong>The Last Dialogue</strong></header>
+  function retryReading() {
+    setLoaded(false);
+    setReadAttempt(n => n + 1);
+  }
+  return <>
+    {atHome && <GameHome heading={homeHeading} session={session} loaded={loaded}
+      error={damaged || storageFailed ? error : ''} retry={storageFailed ? retryReading : null}
+      open={() => setNewGame(false)} />}
+    <main className="council-shell" hidden={atHome}>
+    <header className="council-banner"><a href="#accueil">← Accueil</a><strong>The Last Dialogue</strong></header>
     {!loaded ? <p role="status">Ouverture du registre local…</p> : <>
       {damagedVoices && <p role="status" className="notice">{welcome
         ? 'Le carnet de voix est illisible. Ouvrir une nouvelle séance conservera une copie de secours de ce carnet.'
         : 'Le carnet de voix est illisible. La séance continue en voix scénarisées. Le procès-verbal reste accessible. À la prochaine séance, une copie de secours sera conservée.'}</p>}
-      {storageFailed ? <button type="button" className="secondary-action" onClick={() => setReadAttempt(n => n + 1)}>Réessayer d’ouvrir le registre</button> : welcome ? <section className="council-welcome">
-        <Arrival heading={heading} received={received} receive={() => setReceived(true)} />
+      {storageFailed ? <button type="button" className="secondary-action" onClick={retryReading}>Réessayer d’ouvrir le registre</button> : welcome ? <section className="council-welcome">
+        <Arrival heading={heading}/>
         {damaged && <p className="notice">Le registre local demande une récupération. Tu peux conserver une copie de secours et ouvrir une nouvelle séance sur cet appareil.</p>}
         {newGame && <p className="notice">En ouvrant une autre séance, tu remplaceras le procès-verbal affiché. <button className="text-action" onClick={() => setNewGame(false)}>Revenir au verdict</button></p>}
-        {received && <fieldset className="council-mode" disabled={locked}><legend>Voix du conseil</legend>
+        <fieldset className="council-mode" disabled={locked}><legend>Voix du conseil</legend>
           <label><input type="radio" name="voice-mode" checked={mode === 'scripted'} onChange={() => { setConnection(null); setMode('scripted'); }} /> Scénarisées · entièrement hors ligne</label>
           <label><input type="radio" name="voice-mode" checked={mode === 'llm'} onChange={() => setMode('llm')} /> Incarnées par MUE · connexion au tailnet</label>
-        </fieldset>}
+        </fieldset>
       </section> : session && <section className="council-stage">
         <p className="council-kicker">Les siècles effacés · {stages[session.phase]}</p>
         <h1 ref={heading} tabIndex={-1}>{session.phase === 'investigation' ? 'Le câble et la lisière' : session.phase === 'motion' ? 'La pièce sur la table' : session.phase === 'vote' ? 'Quatre voix pour un tracé' : 'Le lendemain du vote'}</h1>
@@ -285,7 +303,7 @@ export default function CouncilGame() {
         <p>{connection ? 'Voix MUE connectées au modèle ' + connection.model + '.' : 'MUE déconnecté. Les voix scénarisées prennent le relais. Pour connecter MUE, saisis à nouveau ta clé si le routeur en exige une.'}</p>
         <CouncilConnection onChange={setConnection} disabled={busy} onBusyChange={setConnectionBusy}/>
       </div>}
-      {welcome && received && !storageFailed && <button type="button" className="primary-action" disabled={locked} onClick={enter}>{damaged ? 'Créer la copie de secours et ouvrir une séance' : 'Entrer dans l’Assemblée'}</button>}
+      {welcome && !storageFailed && <button type="button" className="primary-action" disabled={locked} onClick={enter}>{damaged ? 'Créer la copie de secours et ouvrir une séance' : 'Prendre place au conseil'}</button>}
       {!welcome && session && !damagedVoices && (chat.length > 0 || (connection && session.mode === 'llm' && session.phase !== 'finished')) &&
         <details className="council-fold"><summary>Questions libres aux délégués</summary>
           {chat.map((m,i) => <article key={i}><p><b>Toi à {names[m.speaker]}</b> · {m.question}</p>
@@ -296,10 +314,10 @@ export default function CouncilGame() {
             <button className="secondary-action">Poser la question à {names[delegate]}</button>
           </fieldset></form>}
         </details>}
-      {!welcome && session?.phase === 'finished' && <button type="button" className="secondary-action" onClick={() => { setConnection(null); setMode('scripted'); setReceived(false); setNewGame(true); }}>Préparer une nouvelle séance</button>}
+      {!welcome && session?.phase === 'finished' && <button type="button" className="secondary-action" onClick={() => { setConnection(null); setMode('scripted'); setNewGame(true); }}>Préparer une nouvelle séance</button>}
       <PastPages/>
     </>}
     {error && <p className="notice" role="alert">{error}</p>}
     <footer>Registre local · Archives de 2026 / Assemblée fictive de 2235</footer>
-  </main>;
+  </main></>;
 }

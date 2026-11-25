@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { useRef, useEffect, type Ref } from 'react';
+import type { Ref } from 'react';
 import type { Council, Piece } from '../lib/council';
 import type { DelegateId } from '../lib/agent-game';
 import { archiveReading, confidence, dawns, histories, readPages } from '../lib/forgotten-earth';
@@ -17,28 +17,21 @@ export function Portrait({ delegate, size = 64, full = false }: { delegate: Dele
     width={full ? 900 : size} height={full ? 900 : size} className={full ? 'chapter-plate' : 'chapter-portrait'} />;
 }
 
-export function Arrival({ heading, received, receive }: { heading: Ref<HTMLHeadingElement>; received: boolean; receive: () => void }) {
-  const transmission = useRef<HTMLHeadingElement>(null);
-  useEffect(() => { if (received) transmission.current?.focus(); }, [received]);
+export function Arrival({ heading }: { heading: Ref<HTMLHeadingElement> }) {
   return <>
-    <div className="chapter-cover">
-      <Image unoptimized priority src="/siecles/maison-des-crues.webp" width={1536} height={1024}
-        alt="Un aulne enserre la station de béton au bord de l’eau. Sous le relais, une fenêtre éclairée. Deux bols pendent au premier plan." />
-      <div className="chapter-cover-title"><p>Les siècles effacés · Chapitre I</p><h1 ref={heading} tabIndex={-1}>Ce dont les arbres<br/><em>se souviennent</em></h1></div>
-    </div>
     <div className="chapter-arrival"><p className="council-kicker">2235 · Maison des crues</p>
+      <h1 ref={heading} tabIndex={-1}>Ce dont les arbres se souviennent</h1>
       <p className="council-lead">Il reste peu de témoins du monde d’avant. Les arbres, eux, étaient déjà là.</p>
       <p>À la porte du dispensaire, deux bols en émail se touchent quand le groupe de secours démarre. Les gens d’ici savent à l’oreille s’il tiendra jusqu’au matin. Demain, l’Assemblée se prononce sur le câble qui doit traverser la forêt.</p>
-      {!received && <button className="primary-action chapter-receive" onClick={receive}>Recevoir la transmission d’Ada</button>}
     </div>
-    {received && <Transmission heading={transmission}/>}
+    <Transmission/>
   </>;
 }
 
-function Transmission({ heading }: { heading?: Ref<HTMLHeadingElement> }) {
+function Transmission() {
   return <article className="chapter-transmission"><Portrait delegate="ada" size={60} />
       <div><p className="council-kicker">Relais des territoires vivants · 23 h 16</p>
-        <h2 ref={heading} tabIndex={-1}>Ada, à voix basse</h2>
+        <h2>Ada, à voix basse</h2>
         <p>« J’ai retrouvé une fiche dans la doublure d’un registre. Le dernier lecteur a écrit 2026 au crayon. Sur le dessin, il y a deux récipients, comme ceux de notre porte. »</p>
         <p>« Avant de voter, délégué, j’aimerais que vous m’aidiez à comprendre quelque chose. Votre époque savait-elle vraiment ce qu’elle était en train de perdre ? »</p>
         <p className="council-note">Transcription du relais · fiction de 2235</p>

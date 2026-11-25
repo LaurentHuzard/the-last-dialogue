@@ -7,8 +7,8 @@
 | Entrée | Règles et sauvegarde | Voix générées, facultatives |
 | --- | --- | --- |
 | APK Android, écran d’accueil | Campagne solo TypeScript embarquée. Dossier et procès-verbal en stockage privé WebView. Hors ligne dès l’installation. | Android contacte directement llama.cpp sur MUE via HTTPS Tailscale Serve. Clé en mémoire. |
-| Navigateur, `/assemblee/` | Même campagne et même moteur. Stockage local lié à l’origine du site. | Même connecteur, si cette origine est admise par le routeur privé. |
-| Navigateur, `/` | Prototype V1 indépendant. FastAPI conserve les sessions dans la mémoire de son processus. | Narrateur Python facultatif. Le mode scénarisé fonctionne sans clé. |
+| Navigateur, `/` (accueil) et `/assemblee/` (chapitre) | Même campagne et même moteur. Stockage local lié à l’origine du site. | Même connecteur, si cette origine est admise par le routeur privé. |
+| Navigateur, `/archives-du-present/` | Prototype V1 indépendant. FastAPI conserve les sessions dans la mémoire de son processus. | Narrateur Python facultatif. Le mode scénarisé fonctionne sans clé. |
 
 Pour jouer immédiatement sur une machine de développement (Node 22+) :
 
@@ -18,7 +18,7 @@ npm ci
 npm run dev
 ~~~
 
-Ouvrir [la première Assemblée](http://localhost:3000/assemblee/). Pour le prototype V1, démarrer également FastAPI dans un autre terminal.
+Ouvrir [la Maison des crues](http://localhost:3000/). Pour le prototype V1, démarrer également FastAPI dans un autre terminal.
 
 ~~~sh
 cd backend
@@ -28,11 +28,11 @@ pip install -r requirements.txt
 uvicorn server:app --host 127.0.0.1 --port 8080
 ~~~
 
-Le prototype à [l’accueil web](http://localhost:3000/) utilise `NEXT_PUBLIC_API_URL` (par défaut `http://localhost:8080`). Avec Docker, `docker compose up --build` construit les deux services. Pour activer son narrateur, la configuration optionnelle `OPENAI_API_KEY` appartient au serveur Python. La campagne locale fonctionne entièrement sans compte ni service payant.
+Le prototype à [l’entrée des Archives du Présent](http://localhost:3000/archives-du-present/) utilise `NEXT_PUBLIC_API_URL` (par défaut `http://localhost:8080`). Avec Docker, `docker compose up --build` construit les deux services. Pour activer son narrateur, la configuration optionnelle `OPENAI_API_KEY` appartient au serveur Python. La campagne locale fonctionne entièrement sans compte ni service payant.
 
 ## Démo et validation
 
-Pour le chemin de démo, recevoir la transmission d’Ada, choisir les voix scénarisées et lire le carnet de lisière. Explorer la Maison des crues pour parler aux délégués. Verser la pièce avec réserve, négocier le corridor alternatif et le soutenir. Les quatre bulletins et le coût pour les ateliers sont relisibles après fermeture. Les autres chemins, les origines et les prochaines missions figurent dans le [contrat de séance](docs/vision-v1.md).
+À l’accueil, choisir « Entrer à l’Assemblée » pour recevoir la transmission d’Ada, choisir les voix scénarisées et lire le carnet de lisière. Explorer la Maison des crues pour parler aux délégués. Verser la pièce avec réserve, négocier le corridor alternatif et le soutenir. Les quatre bulletins et le coût pour les ateliers sont relisibles après fermeture. Les autres chemins, les origines et les prochaines missions figurent dans le [contrat de séance](docs/vision-v1.md).
 
 ~~~sh
 cd backend

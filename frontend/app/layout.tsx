@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'The Last Dialogue | Les Échos du Vivant',
+  title: 'The Last Dialogue | Les siècles effacés',
   description: 'Un jeu de négociation posthumaine entre les archives réelles de 2026 et une Assemblée fictive en 2235.',
 };
 

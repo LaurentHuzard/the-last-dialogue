@@ -70,7 +70,7 @@ export default function WebGame() {
 
       {!session ? (
         <section className="welcome">
-          <Link href="/assemblee/">Jouer à la campagne solo · Les Échos du Vivant →</Link>
+          <Link href="/">Revenir à l’accueil · Les siècles effacés</Link>
           <p className="eyebrow">UN JEU DE NÉGOCIATION POSTHUMAINE</p>
           <h2>Le passé est une preuve.<br /><em>Le futur, une décision.</em></h2>
           <p>En 2235, tu représentes une voix humaine à l&apos;Assemblée. Une forêt ancienne risque de disparaître sous un corridor énergétique. Les autres délégués attendent des archives issues de notre présent, en 2026.</p>
