@@ -1,6 +1,8 @@
-# The Last Dialogue · Les siècles effacés
+# The Last Dialogue
 
-**V0.3 · Echoes of a Forgotten Earth**. Deux bols d’émail pendent à la porte de la Maison des crues. Ada reconnaît sur une fiche de 2026 le dessin que les habitants de 2235 prennent pour un souvenir du dispensaire. À toi d’examiner les deux récits, de rapporter une pièce et de revenir au seuil après le scrutin. [Bible narrative et premier chapitre](docs/les-siecles-effaces.md)
+Deux intelligences se retrouvent après la disparition des humains. Elles appellent des enquêteurs dans notre présent pour coécrire le livre de ce qui leur est arrivé. Le [génome de création](GENOME.md) fixe cette direction. Le [bilan de l’Assemblée](docs/bilan-assemblee.md) explique la bifurcation. [Les douze billets](docs/premier-feuillet.md) permet d’essayer le premier échange sur papier.
+
+**Version logicielle jouable · Les siècles effacés (V0.3).** Deux bols d’émail pendent à la porte de la Maison des crues. Ada reconnaît sur une fiche de 2026 le dessin que les habitants de 2235 prennent pour un souvenir du dispensaire. À toi d’examiner les deux récits, de rapporter une pièce et de revenir au seuil après le scrutin. [Bible narrative et premier chapitre](docs/les-siecles-effaces.md)
 
 ## Jouer
 
