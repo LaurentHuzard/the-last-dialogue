@@ -43,10 +43,10 @@ def verify(apk: Path):
             raise AssertionError("No Next.js JavaScript referenced by offline index.html")
         if not any(p.startswith("_next/static/") and p.endswith(".css") for p in parser.references):
             raise AssertionError("No Next.js CSS referenced by offline index.html")
-        house = "siecles/maison-des-crues.webp"
-        if house not in parser.references:
-            raise AssertionError("The home must preload or display the offline flood house illustration")
-        chapter_art = {house, "siecles/selene.webp", "siecles/ovi.webp", "siecles/ada.webp", "siecles/indicatif.ogg"}
+        cover = "siecles/la-table-des-absents.webp"
+        if cover not in parser.references:
+            raise AssertionError("The home must preload or display the offline council illustration")
+        chapter_art = {cover, "siecles/maison-des-crues.webp", "siecles/selene.webp", "siecles/ovi.webp", "siecles/ada.webp", "siecles/indicatif.ogg"}
         missing = sorted(p for p in parser.references | chapter_art if f"assets/{p}" not in entries)
         if missing:
             raise AssertionError("WebView local URL paths have no matching APK assets: " + ", ".join(missing))

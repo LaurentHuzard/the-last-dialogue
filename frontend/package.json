@@ -21,6 +21,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
     "fake-indexeddb": "6.2.8",
+    "playwright": "1.65.1",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

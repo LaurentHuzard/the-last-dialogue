@@ -4,6 +4,12 @@
 
 Premier chapitre jouable en français, *Ce dont les arbres se souviennent*.
 
+### Pourquoi « The Last Dialogue » ?
+
+À cette table de 2235, le dernier dialogue est le tour de parole que l’on garde pour les absents avant de voter. Quelqu’un de 2026 peut encore s’y faire entendre par un relevé, un dessin, une phrase dont on ignore l’auteur. Le joueur porte cette voix. Ovi peut reconnaître le bruit d’une pompe dans une note où Sélène entend d’abord les grenouilles. Leur désaccord laisse une place au joueur.
+
+L’invitation commence au ras d’une feuille de fougère avant de lever les yeux vers le conseil. Trois cadrages de la planche *La table des absents* accompagnent le passage de 2026 à 2235, puis le regard d’Ada vers le joueur. Les phrases du carnet et les répliques de ce prologue sont des fragments de fiction. Le dossier de la partie commence avec la mission confiée à l’Assemblée.
+
 ### Le lieu qui tient le chapitre
 
 À la Maison des crues, le facteur connaît l’adresse d’une forêt. Le dispensaire occupe l’ancien poste de mesure au bord du bief. Un aulne a pris dans ses racines la marche qu’on franchissait autrefois pour gagner la cabine des relevés. Les habitantes ont coulé une deuxième marche par-dessus. Chaque printemps quelqu’un vient raboter la porte.
@@ -35,7 +41,7 @@ Ces dates peuvent encore être déplacées ensemble. Leurs effets locaux rendent
 
 ### Le chapitre, scène par scène
 
-1. **Le seuil, la veille du conseil.** La planche entière ouvre le jeu. « Entrer à l’Assemblée » mène à la transmission d’Ada. Au retour, le même emplacement propose de reprendre le dossier en cours ou de relire le verdict. « Accueil » permet de retrouver le seuil pendant la séance. L’indicatif facultatif fait entendre les bols et le groupe du dispensaire. La transcription suffit pour poursuivre.
+1. **Le seuil, la veille du conseil.** Après l’invitation, le premier chapitre conduit à la Maison des crues. « Entrer à l’Assemblée » mène à la transmission d’Ada. Au retour, le même emplacement propose de reprendre le dossier en cours ou de relire le verdict. « Accueil » permet de retrouver le seuil pendant la séance. L’indicatif facultatif fait entendre les bols et le groupe du dispensaire. La transcription suffit pour poursuivre.
 2. **La table, puis le temps de l’enquête.** Sélène et Ovi ouvrent la controverse. Explorer la maison, lire les premières traces, prendre un délégué à part. Examiner la méthode publique de RENECOFOR, une pièce fictive embarquée ou son propre document. Verser sa pièce avec une limite.
 3. **Le retour sous l’auvent.** La pièce ouvre une lecture des bols. Le protocole fait remarquer les lettres C et D sous leurs anses. Le carnet attire l’attention sur la hauteur du crochet, le registre de garde sur une marque de cuillère. Une observation personnelle fait apparaître la place du témoin sur le plan. Une autre publication amène Ada à comparer les provenances. Dans les cinq cas subsiste une question.
 4. **Les sept caisses.** Le retour ouvre deux fragments attribués et contradictoires. Les apartés changent avec le mandat confié à Ada. Inscrire une motion permet de déplier le pli de 2147. Le joueur peut ensuite défendre ou contester ce qu’il vient de négocier.
@@ -45,7 +51,7 @@ Ces dates peuvent encore être déplacées ensemble. Leurs effets locaux rendent
 
 **BD éco-punk artisanale, tendre et un peu étrange.** Les quatre planches fournies par Lolo fixent la direction du chapitre. L’encre irrégulière suit la racine jusque dans la maçonnerie. Les aplats de gouache mate laissent voir le papier. Vert mousse, bleu ardoise, ivoire et cuivre entourent la fenêtre ambrée. Le linge sèche près de l’antenne et un renard partage la terrasse. Pour les prochaines scènes, montrer qui habite un lieu, qui le répare et quel autre vivant y a fait sa place.
 
-Les [quatre PNG de référence](../direction-artistique/bd-eco-punk/) restent en pleine définition. Le jeu embarque des WebP. Les apartés permettent de voir les portraits entiers, y compris les mains et les objets. L’indicatif local superpose un ronflement et trois frappes synthétisées.
+Les [quatre planches fournies et la nouvelle illustration du conseil](../direction-artistique/bd-eco-punk/) sont conservées en pleine définition. *La table des absents* a été générée pour la V0.3.2. Le jeu embarque des WebP. Les apartés permettent de voir les portraits entiers, y compris les mains et les objets. L’indicatif local superpose un ronflement et trois frappes synthétisées.
 
 ### Sources et questions de lecture
 
@@ -64,3 +70,5 @@ L’illustration et l’indicatif se chargent localement. La transmission a ét�
 Pour la V0.3.1, le playtest automatisé dans Chromium a rejoué ces trois séances avec les ressources extraites de l’APK de test. L’accueil a été vérifié à 320, 390, 768 et 1440 pixels de large. Sur le plus petit écran (320 × 640), l’illustration entière et le bouton d’entrée restent visibles avant défilement. Au clavier, Entrée ouvre le chapitre et le focus rejoint son titre. Un aller-retour par l’accueil conserve la pièce cochée avant le dépôt. Après fermeture, la pièce déposée et le verdict se retrouvent au même stade. Un registre illisible conduit à la récupération explicite. Le test sur S25 et l’observation d’une personne devant cette édition restent à faire.
 
 La prochaine passe UX porte sur la première délibération. À observer en main propre : après la réponse d’Ovi, le joueur peut-il nommer la question confiée, retrouver le dossier et déposer une pièce sans indication extérieure ?
+
+En V0.3.2, la lecture continue de l’invitation a duré 19 secondes dans Chromium. Le test du paquet Android a exercé le saut au toucher et au clavier, la pause, la fin naturelle, la relecture et les plans manuels en mouvement réduit. En revenant d’une relecture, la sauvegarde de l’enquête était identique. Les trois scrutins précédents ont aussi été rejoués hors ligne depuis les fichiers de l’APK. Le ressenti de cette invitation et sa lecture sur le S25 restent à observer.

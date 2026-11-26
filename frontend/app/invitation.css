@@ -1,0 +1,57 @@
+.invitation {
+  --ivory: #f5ebd4;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100svh;
+  background: #121b1b;
+  color: var(--ivory);
+  font-family: Georgia, 'Times New Roman', serif;
+}
+.invitation-frame {
+  position: relative;
+  isolation: isolate;
+  height: clamp(17rem, 59svh, 47rem);
+  overflow: hidden;
+  background: #202826;
+  border-bottom: 1px solid #8c714e;
+}
+.invitation-art {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  object-position: var(--camera-x) var(--camera-y);
+  transform-origin: var(--camera-x) var(--camera-y);
+}
+.art-leaf { --camera-x: 47%; --camera-y: 85%; animation: leaf-invitation 6.2s ease-out both; }
+.art-council { --camera-x: 22%; --camera-y: 31%; animation: council-invitation 6s ease-out both; }
+.art-ada { --camera-x: 78%; --camera-y: 47%; animation: ada-invitation 6.6s ease-out both; }
+@keyframes leaf-invitation { from { transform: scale(1.83); } to { transform: scale(1.56); } }
+@keyframes council-invitation { from { transform: scale(1.20); } to { transform: scale(1.06); } }
+@keyframes ada-invitation { from { transform: scale(1.10); } to { transform: scale(1.24); } }
+.invitation-panel, .invitation-controls { width: min(100%, 68rem); margin-inline: auto; padding-inline: clamp(1.1rem, 5vw, 3.8rem); }
+.invitation-panel { padding-top: clamp(1.2rem, 3vh, 2.25rem); min-height: 10.5rem; }
+.invitation-by { color: #e6bb88; margin: 0; font: 650 .78rem/1.45 ui-monospace, monospace; letter-spacing: .045em; }
+.invitation-panel h1 { margin: .6rem 0; font: 400 clamp(1.45rem, 3.25vw, 3rem)/1.12 Georgia, serif; text-wrap: balance; }
+.invitation-detail { max-width: 66ch; color: #dbdac9; font-size: clamp(1.02rem, 1.55vw, 1.24rem); line-height: 1.5; margin: 0; }
+.invitation-controls { display: flex; justify-content: space-between; align-items: center; padding-block: .35rem max(.8rem, env(safe-area-inset-bottom)); }
+.invitation button { font: 600 .87rem/1.4 system-ui, sans-serif; color: var(--ivory); }
+.invitation-skip { position: absolute; inset: 0; z-index: 1; border: 0; padding: 0; background: transparent; }
+.invitation-skip span {
+  position: absolute; top: max(1rem,env(safe-area-inset-top)); right: max(1rem,env(safe-area-inset-right));
+  display: inline-flex; align-items: center; gap: .8rem; min-height: 44px; padding: .5rem 1rem;
+  border: 1px solid #b2a482; border-radius: 2px; background: #1a2826; color: var(--ivory);
+}
+.invitation-skip:focus-visible { outline: 0; }
+.invitation-skip:focus-visible span, .invitation-controls button:focus-visible { outline: 3px solid #f4c985; outline-offset: 3px; }
+.invitation-controls button { z-index: 2; min-height: 44px; padding: .45rem .8rem; border: 1px solid #807e6c; background: #1a2826; border-radius: 2px; }
+.invitation-progress { display: flex; gap: .4rem; }
+.invitation-progress i { width: 1.8rem; height: 3px; background: #64736a; }
+.invitation-progress i[data-current=true] { height: 5px; background: #efbc75; }
+@media (max-width: 40rem) {
+  .invitation-frame { height: clamp(15rem, 52svh, 32rem); }
+  .invitation-panel { min-height: 12.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .invitation-art { animation: none; transform: none; }
+}

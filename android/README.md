@@ -16,9 +16,9 @@ entre les builds : si Android refuse une mise à jour pour problème de
 signature, il faudra désinstaller l'ancien build, ce qui efface les
 parties sauvegardées localement. La migration V1 nécessite que les données WebView soient toujours présentes. Garde l’ancienne installation si tu veux conserver une partie et que les signatures diffèrent.
 
-## Accueil de la Maison des crues
+## L’invitation au Dernier Dialogue
 
-La version 0.3.1 (code Android 10) ouvre la maison illustrée. « Entrer à l’Assemblée » donne la parole à Ada. Lorsqu’une séance existe sur cet appareil, « Reprendre ma partie » ramène à sa phase courante. Après le scrutin, « Relire le verdict » ouvre les voix et leur conséquence. Le lien « Accueil » est accessible au clavier. L’ancienne promesse enregistrée sous le nom d’Ivo se relit au nom d’Ovi. Les archives personnelles conservent leur texte.
+La version 0.3.2 (code Android 11) ouvre la table de l’Assemblée. À la première visite, trois plans silencieux déroulent l’invitation en environ 19 secondes. Un toucher sur l’image ou le texte, le bouton « Passer l’introduction » ou Échap ramènent à l’accueil. La lecture peut être mise en pause. Après avoir passé ou terminé la séquence, « Voir l’invitation » permet de la rejouer. Avec les animations réduites, l’accueil apparaît directement et les plans se lisent à ton rythme. « Entrer à l’Assemblée » donne la parole à Ada. Lorsqu’une séance existe sur cet appareil, « Reprendre ma partie » ramène à sa phase courante. Après le scrutin, « Relire le verdict » ouvre les voix et leur conséquence. Le lien « Accueil » est accessible au clavier. L’ancienne promesse enregistrée sous le nom d’Ivo se relit au nom d’Ovi. Les archives personnelles conservent leur texte.
 
 ## Jeu avec ou sans MUE
 
@@ -41,6 +41,8 @@ cd frontend
 npm ci
 node --experimental-strip-types --test tests/*.test.mjs
 ANDROID_BUILD=1 NEXT_PUBLIC_ANDROID_BUILD=1 NEXT_PUBLIC_API_URL= npm run build
+npx playwright install chromium --only-shell
+node --experimental-strip-types scripts/check-invitation.ts
 cd ..
 mkdir -p android/app/src/main/assets
 cp -a frontend/out/. android/app/src/main/assets/

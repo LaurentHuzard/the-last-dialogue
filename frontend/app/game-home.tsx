@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import type { Ref } from 'react';
+import { useCallback, useEffect, useRef, useState, type Ref } from 'react';
+import Invitation, { hasSeenInvitation, INVITATION_ALT, INVITATION_ART, rememberInvitation, useReducedMotion } from './invitation';
 import type { Council } from '../lib/council';
 import './game-home.css';
 
@@ -13,6 +14,7 @@ const bookmarks = {
 
 type Props = {
   heading: Ref<HTMLHeadingElement>;
+  autoPlay: boolean;
   session: Council | null;
   loaded: boolean;
   error: string;
@@ -20,7 +22,28 @@ type Props = {
   open: () => void;
 };
 
-export default function GameHome({ heading, session, loaded, error, retry, open }: Props) {
+export default function GameHome({ heading, autoPlay, session, loaded, error, retry, open }: Props) {
+  const [view, setView] = useState<'auto' | 'reading' | 'home'>('auto');
+  const reduced = useReducedMotion();
+  const enter = useRef<HTMLAnchorElement>(null);
+  const replay = useRef<HTMLButtonElement>(null);
+  const restoreFocus = useRef(false);
+  const playing = view === 'reading' ||
+    (view === 'auto' && autoPlay && loaded && !session && !error && !reduced && !hasSeenInvitation());
+  const finish = useCallback(() => {
+    rememberInvitation();
+    restoreFocus.current = true;
+    setView('home');
+  }, []);
+  useEffect(() => {
+    if (!playing && restoreFocus.current) {
+      restoreFocus.current = false;
+      (enter.current ?? replay.current)?.focus({ preventScroll: true });
+    }
+  }, [playing]);
+
+  if (playing) return <Invitation reduced={reduced} finish={finish}/>;
+
   const label = retry ? 'Réessayer la lecture' : error ? 'Ouvrir la récupération' :
     session?.result ? 'Relire le verdict' : session ? 'Reprendre ma partie' : 'Entrer à l’Assemblée';
   return <main className="game-home">
@@ -31,19 +54,20 @@ export default function GameHome({ heading, session, loaded, error, retry, open 
       </header>
       <section className="home-spread" aria-labelledby="game-title">
         <figure className="home-illustration">
-          <Image unoptimized priority src="/siecles/maison-des-crues.webp" width={1536} height={1024}
-            alt="Deux bols d’émail pendent près des racines qui soulèvent les marches. Au-dessus de la fenêtre ambrée, un renard veille près du linge qui sèche."/>
-          <figcaption><span>Maison des crues</span><span>Territoires vivants · 2235</span></figcaption>
+          <Image unoptimized priority src={INVITATION_ART} width={1536} height={1024}
+            alt={INVITATION_ALT}/>
+          <figcaption><span>La table des absents</span><span>Assemblée · 2235</span></figcaption>
         </figure>
         <div className="home-opening">
           <h1 id="game-title" ref={heading} tabIndex={-1}>The Last <br/><em>Dialogue</em></h1>
           <p className="home-chapter">Chapitre I · Ce dont les arbres se souviennent</p>
-          <p className="home-premise">{session ? bookmarks[session.phase] : 'Cette nuit, Ada a retrouvé une archive de 2026. Demain, on vote sur le sort de la forêt.'}</p>
+          <p className="home-premise">{session ? bookmarks[session.phase] : 'Le dernier dialogue, c’est la parole donnée aux absents avant le vote. En 2235, tu portes celle de 2026.'}</p>
           {!loaded ? <p role="status" className="home-loading">Ouverture du registre local…</p> :
             <>
               {error && <p role="alert" className="home-error">{error}</p>}
               {retry ? <button type="button" className="home-enter" onClick={retry}>{label}</button> :
-                <a className="home-enter" href="#chapitre" onClick={open}>{label}<span aria-hidden="true">→</span></a>}
+                <a ref={enter} className="home-enter" href="#chapitre" onClick={open}>{label}<span aria-hidden="true">→</span></a>}
+              <button ref={replay} type="button" className="home-replay" onClick={() => setView('reading')}>Voir l’invitation</button>
             </>}
         </div>
       </section>

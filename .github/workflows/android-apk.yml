@@ -38,6 +38,11 @@ jobs:
           NEXT_PUBLIC_API_URL: ''
           NEXT_TELEMETRY_DISABLED: '1'
         run: npm run build
+      - name: Play the offline invitation in Chromium
+        working-directory: frontend
+        run: |
+          npx playwright install --with-deps chromium --only-shell
+          node --experimental-strip-types scripts/check-invitation.ts
       - name: Bundle the generated static site
         run: |
           test -s frontend/out/index.html

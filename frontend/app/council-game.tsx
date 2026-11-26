@@ -249,7 +249,7 @@ export default function CouncilGame({ directEntry = false }: { directEntry?: boo
     setReadAttempt(n => n + 1);
   }
   return <>
-    {atHome && <GameHome heading={homeHeading} session={session} loaded={loaded}
+    {atHome && <GameHome heading={homeHeading} autoPlay={!directEntry && !locationHash} session={session} loaded={loaded}
       error={damaged || storageFailed ? error : ''} retry={storageFailed ? retryReading : null}
       open={() => setNewGame(false)} />}
     <main className="council-shell" hidden={atHome}>

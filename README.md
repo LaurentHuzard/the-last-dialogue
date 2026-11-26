@@ -18,7 +18,7 @@ npm ci
 npm run dev
 ~~~
 
-Ouvrir [la Maison des crues](http://localhost:3000/). Pour le prototype V1, démarrer également FastAPI dans un autre terminal.
+Ouvrir [l’invitation au Dernier Dialogue](http://localhost:3000/). Pour le prototype V1, démarrer également FastAPI dans un autre terminal.
 
 ~~~sh
 cd backend
@@ -32,7 +32,7 @@ Le prototype à [l’entrée des Archives du Présent](http://localhost:3000/arc
 
 ## Démo et validation
 
-À l’accueil, choisir « Entrer à l’Assemblée » pour recevoir la transmission d’Ada, choisir les voix scénarisées et lire le carnet de lisière. Explorer la Maison des crues pour parler aux délégués. Verser la pièce avec réserve, négocier le corridor alternatif et le soutenir. Les quatre bulletins et le coût pour les ateliers sont relisibles après fermeture. Les autres chemins, les origines et les prochaines missions figurent dans le [contrat de séance](docs/vision-v1.md).
+Regarder l’invitation ou la passer d’un clic. À l’accueil, choisir « Entrer à l’Assemblée » pour recevoir la transmission d’Ada, choisir les voix scénarisées et lire le carnet de lisière. Explorer la Maison des crues pour parler aux délégués. Verser la pièce avec réserve, négocier le corridor alternatif et le soutenir. Les quatre bulletins et le coût pour les ateliers sont relisibles après fermeture. Les autres chemins, les origines et les prochaines missions figurent dans le [contrat de séance](docs/vision-v1.md).
 
 ~~~sh
 cd backend

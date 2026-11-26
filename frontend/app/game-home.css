@@ -70,3 +70,9 @@
   .home-opening h1 { font-size: 12vw; }
   .home-illustration figcaption { gap: .25rem; }
 }
+
+.home-replay {
+  display: block; min-height: 44px; margin-top: .3rem; padding: .4rem .1rem;
+  font: 600 .93rem/1.4 Arial, sans-serif; color: var(--ink);
+  background: transparent; border: 0; text-decoration: underline; text-underline-offset: .25em;
+}
