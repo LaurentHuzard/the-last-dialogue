@@ -61,6 +61,8 @@ Les [quatre planches fournies et la nouvelle illustration du conseil](../directi
 
 Au premier playtest humain, laisser le joueur raconter à quoi servaient les bols, qui se souvient de la grille et à qui il rendrait visite demain. Demander enfin quelle partie de son récit vient de l’ONF. L’intérêt du lieu, la compréhension des deux siècles et la durée des cinq premières minutes restent à observer.
 
+Pour l’équipe d’écriture, la séance de la Maison ouvre le roman. La correspondance peut reprendre longtemps après le scrutin un mot du joueur ou une réserve du registre. Le carnet de la suite contient les révélations et trois exemples de demandes que le lecteur pourra emporter chez lui. [Enquêtes des chapitres avancés](enquetes-des-legataires.md)
+
 ### Épreuve de lecture de la préversion
 
 Trois séances scénarisées ont été jouées dans Chromium sur les fichiers extraits de l’APK, avec les requêtes extérieures bloquées. Le protocole de pluie, la réserve consignée et la construction donnent 3/4. Avec le même protocole et la même motion, la contre-lecture donne 2/4 et une confidence différente d’Ada. Le carnet de lisière et le détour négocié puis soutenu donnent 4/4 et une matinée aux ateliers. À chaque rechargement, le texte du lendemain et les quatre bulletins ont été relus. Au troisième scrutin, le journal contenait trois pages.
